@@ -1,0 +1,87 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Deploy IBM i Health Menu",
+            "type": "shell",
+            "command": "scripts\\deploy_windows.bat",
+            "args": ["HEALTHLIB"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "View CL Source Files",
+            "type": "shell",
+            "command": "dir",
+            "args": ["source\\QCLSRC"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "View Display Files",
+            "type": "shell",
+            "command": "dir", 
+            "args": ["source\\QDDSSRC"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Create Deployment Package",
+            "type": "shell",
+            "command": "scripts\\deploy_windows.bat",
+            "args": ["HEALTHLIB"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Validate CL Syntax",
+            "type": "shell",
+            "command": "type",
+            "args": ["source\\QCLSRC\\HEALTHMNU.CLP"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Show Project Structure",
+            "type": "shell", 
+            "command": "tree",
+            "args": ["/F"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ]
+}

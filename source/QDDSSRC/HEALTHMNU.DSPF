@@ -1,0 +1,44 @@
+      *%%TS RD 20250128 080000 ADMIN      REL-V7R5M0 5770-SS1
+      *%%EC 20250128 080000
+     A*%%DD01020028 280725 080000      Administrator: ADMIN
+     A*%%DD                           
+     A                                DSPSIZ(24 80 *DS3)
+     A                                CA03(03 'Exit')
+     A                                CA12(12 'Cancel')
+     A                                PRINT
+     A          R SFL01                     SFL
+     A*%%TS SD 20250128 080000 ADMIN      REL-V7R5M0 5770-SS1
+     A            OPT            1A  B 11 2VALUES(' ' '1' '2' '3' '4' '5' '6' +
+     A                                      '7' '8' '9')
+     A                                DSPATR(UL)
+     A            OPTION    R        O 11 5DSPATR(HI)
+     A          R SFLCTL01                  SFLCTL(SFL01)
+     A*%%TS SD 20250128 080000 ADMIN      REL-V7R5M0 5770-SS1
+     A                                SFLSIZ(0999)
+     A                                SFLPAG(0014)
+     A                                CF03(03 'Exit')
+     A                                CF12(12 'Cancel')
+     A                                ROLLUP(25)
+     A                                ROLLDOWN(26)
+     A            SFLDSP
+     A            SFLDSPCTL
+     A                            1  2'HEALTHMNU'
+     A                            1 29'IBM i System Health Menu'
+     A                            1 71DATE
+     A                                EDTCDE(Y)
+     A                            2 71TIME
+     A                            4  2'Type options, press Enter.'
+     A                            5  2'  1=Select   5=Display'
+     A                            7  2'Opt'
+     A                            7  7'Health Check Option'
+     A                            8  2'---'
+     A                            8  7'--------------------------------------------------------'
+     A          R DETAIL01
+     A            OPT            1A  B 11 2VALUES(' ' '1' '2' '3' '4' '5' '6' +
+     A                                      '7' '8' '9')
+     A                                DSPATR(UL)
+     A            OPTION    25A  O 11 5DSPATR(HI)
+     A          R SFL01MSG                  
+     A                           24  2'F3=Exit   F12=Cancel'
+     A                                DSPATR(HI)
+     A            MSG       78A  O 24  2DSPATR(BL)
